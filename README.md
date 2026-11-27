@@ -1,8 +1,10 @@
 # Portfolio — Xian (NCT)
 
-Site portfolio statique, sans dépendance, prêt à être publié sur GitHub Pages.
+Site portfolio statique, sans dépendance, publié sur GitHub Pages.
 
 **Creative Technologist** — finance offline-first, systèmes embarqués, interfaces minimalistes.
+
+**[▶ Voir le site](https://xian005.github.io/portfolio/)** · **[Code source](https://github.com/XIAN005/portfolio)**
 
 ---
 
@@ -44,7 +46,11 @@ python3 -m http.server 8000
 
 Ou ouvrir directement `index.html` : le site fonctionne aussi en `file://`.
 
-## Publier sur GitHub Pages
+## Déploiement
+
+Le site est publié sur **https://xian005.github.io/portfolio/** via **Settings → Pages → `main` / `/ (root)`**.
+
+Pour reproduire ou republier :
 
 ### Option A — dépôt `portfolio`
 
