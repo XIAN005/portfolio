@@ -1,0 +1,103 @@
+# Portfolio — Xian (NCT)
+
+Site portfolio statique, sans dépendance, prêt à être publié sur GitHub Pages.
+
+**Creative Technologist** — finance offline-first, systèmes embarqués, interfaces minimalistes.
+
+---
+
+## Aperçu
+
+- Page unique : hero, neuf projets filtrables, à propos, contact.
+- Design éditorial : typographie serif, palette papier/encre, accents vert profond.
+- Captures réelles des démos, complétées par des visuels CSS pour les projets sans capture exploitable.
+- Filtres **Tous / Web / CLI / Embarqué / Design**.
+- Animations discrètes au défilement, désactivées avec `prefers-reduced-motion`.
+- Responsive : 3 colonnes → 2 → 1.
+- Aucune police, bibliothèque ou script externe.
+
+## Structure
+
+```
+portfolio/
+├── index.html          # contenu et structure
+├── style.css           # design complet
+├── script.js           # filtres + apparition au défilement
+├── favicon.svg         # monogramme X/NCT
+├── assets/
+│   ├── brief-creatif.webp
+│   ├── gourdes2-icon.png
+│   ├── modular-grid.webp
+│   ├── orgalazy.webp
+│   ├── stokbalans.webp
+│   └── traft.webp
+└── README.md
+```
+
+## Lancer en local
+
+```bash
+cd portfolio
+python3 -m http.server 8000
+# http://localhost:8000
+```
+
+Ou ouvrir directement `index.html` : le site fonctionne aussi en `file://`.
+
+## Publier sur GitHub Pages
+
+### Option A — dépôt `portfolio`
+
+```bash
+cd portfolio
+git init -b main
+git add .
+git commit -m "Ajoute le portfolio"
+gh repo create portfolio --public --source=. --remote=origin --push
+```
+
+Puis **Settings → Pages → Source : `main` / `/ (root)`**.
+
+Le site sera servi sur `https://xian005.github.io/portfolio/`.
+
+### Option B — dépôt utilisateur `XIAN005.github.io`
+
+Pour servir le portfolio à la racine `https://xian005.github.io/` :
+
+```bash
+cd portfolio
+git init -b main
+git add .
+git commit -m "Ajoute le portfolio"
+gh repo create XIAN005.github.io --public --source=. --remote=origin --push
+```
+
+GitHub Pages publie automatiquement la branche `main` de ce dépôt.
+
+## Personnaliser
+
+| Élément | Où |
+|---|---|
+| Couleurs, typographies, largeur | `:root` dans `style.css` |
+| Projets, textes, liens | `index.html`, section `#projets` |
+| Filtres | attribut `data-tags` sur chaque `.card` |
+| Captures | remplacer les fichiers dans `assets/` |
+| Contact | section `#contact` |
+| Année du footer | mise à jour automatiquement par `script.js` |
+
+### Ajouter un projet
+
+1. Dupliquer un `<article class="card">` dans `.grid`.
+2. Renseigner `data-tags` avec une ou plusieurs valeurs : `web`, `cli`, `hardware`, `design`.
+3. Remplir le titre, la description, la pile technique et les liens.
+4. Ajouter une capture dans `assets/` ou réutiliser une des plaques CSS (`media--icon`, `media--plate`).
+
+## Notes
+
+- Les captures proviennent des démos publiques ; elles sont à rafraîchir quand une interface change.
+- Les visuels de Gourdes², MacroEdge, KROMATIME et Mood Sofa sont générés en CSS, sans image externe.
+- Le site ne charge aucune ressource tierce : pas de tracking, pas de CDN, pas de cookie.
+
+---
+
+Code et contenu © Xian (NCT).
