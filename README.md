@@ -14,6 +14,10 @@ Site portfolio statique, sans dépendance, publié sur GitHub Pages.
 - Design éditorial : typographie serif, palette papier/encre, accents vert profond.
 - Captures réelles des démos, complétées par des visuels CSS pour les projets sans capture exploitable.
 - Filtres **Tous / Web / CLI / Embarqué / Design**.
+- **Fiches projet** : un bouton « Détails » ouvre une modale avec contexte, rôle et approche.
+- **Mode sombre** : bascule clair/sombre mémorisée dans le navigateur.
+- **Navigation mobile** : menu dépliant sous 860 px, lien actif et barre de progression.
+- **SEO** : Open Graph, données `Person` en JSON-LD, `robots.txt` et `sitemap.xml`.
 - Animations discrètes au défilement, désactivées avec `prefers-reduced-motion`.
 - Responsive : 3 colonnes → 2 → 1.
 - Aucune police, bibliothèque ou script externe.
@@ -24,8 +28,10 @@ Site portfolio statique, sans dépendance, publié sur GitHub Pages.
 portfolio/
 ├── index.html          # contenu et structure
 ├── style.css           # design complet
-├── script.js           # filtres + apparition au défilement
+├── script.js           # filtres, fiches, thème, navigation, progression
 ├── favicon.svg         # monogramme X/NCT
+├── robots.txt
+├── sitemap.xml
 ├── assets/
 │   ├── brief-creatif.webp
 │   ├── gourdes2-icon.png
@@ -87,7 +93,10 @@ GitHub Pages publie automatiquement la branche `main` de ce dépôt.
 | Couleurs, typographies, largeur | `:root` dans `style.css` |
 | Projets, textes, liens | `index.html`, section `#projets` |
 | Filtres | attribut `data-tags` sur chaque `.card` |
+| Fiches détaillées | blocs `.detail-source` dans `.detail-sources` |
 | Captures | remplacer les fichiers dans `assets/` |
+| Thèmes | variables `--paper`, `--ink`, `--accent` et bloc `[data-theme="dark"]` |
+| Image de partage | `og:image` / `twitter:image` dans `index.html` |
 | Contact | section `#contact` |
 | Année du footer | mise à jour automatiquement par `script.js` |
 
@@ -97,6 +106,7 @@ GitHub Pages publie automatiquement la branche `main` de ce dépôt.
 2. Renseigner `data-tags` avec une ou plusieurs valeurs : `web`, `cli`, `hardware`, `design`.
 3. Remplir le titre, la description, la pile technique et les liens.
 4. Ajouter une capture dans `assets/` ou réutiliser une des plaques CSS (`media--icon`, `media--plate`).
+5. Ajouter un bouton `<button class="detail-btn" data-detail="NN">` dans `.links` et un bloc `<div class="detail-source" id="detail-NN">` dans `.detail-sources`.
 
 ## Notes
 

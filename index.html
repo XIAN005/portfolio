@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
   <title>Xian (NCT) — Creative Technologist</title>
   <meta name="description" content="Portfolio de Xian (NCT) : outils financiers offline-first, systèmes embarqués et logiciels minimalistes.">
   <meta name="theme-color" content="#f2efe6">
@@ -12,19 +17,43 @@
   <meta property="og:description" content="Outils financiers offline-first, systèmes embarqués et logiciels minimalistes.">
   <meta property="og:url" content="https://xian005.github.io/portfolio/">
   <link rel="canonical" href="https://xian005.github.io/portfolio/">
+  <meta property="og:image" content="https://xian005.github.io/portfolio/assets/traft.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="760">
+  <meta property="og:image:alt" content="Aperçu du projet Traft">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Xian (NCT) — Creative Technologist">
+  <meta name="twitter:description" content="Outils financiers offline-first, systèmes embarqués et interfaces minimalistes.">
+  <meta name="twitter:image" content="https://xian005.github.io/portfolio/assets/traft.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Xian (NCT)",
+    "url": "https://xian005.github.io/portfolio/",
+    "email": "mailto:xianmultiverse@gmail.com",
+    "jobTitle": "Creative Technologist",
+    "description": "Design, développement web sans dépendance et systèmes embarqués.",
+    "sameAs": ["https://github.com/XIAN005"],
+    "knowsAbout": ["JavaScript", "Python", "C++", "Offline-first", "Systèmes embarqués", "Design"]
+  }
+  </script>
 </head>
 <body>
   <a class="skip" href="#projets">Aller aux projets</a>
 
   <header class="masthead">
+    <div class="scroll-progress" aria-hidden="true"><span id="progress-bar"></span></div>
     <a class="mark" href="#top" aria-label="Retour en haut">X/NCT</a>
-    <nav aria-label="Navigation principale">
+    <nav id="site-nav" aria-label="Navigation principale">
       <a href="#projets">Projets</a>
       <a href="#apropos">À propos</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true">≡</span></button>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Activer le mode sombre"><span class="theme-icon" aria-hidden="true">◐</span><span class="theme-label">Sombre</span></button>
     <span class="status"><span class="dot" aria-hidden="true"></span>Disponible</span>
   </header>
 
@@ -79,6 +108,7 @@
             <div class="links">
               <a href="https://xian005.github.io/Gourdes2/">Démo <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/XIAN005/Gourdes2">Code <span aria-hidden="true">↗</span></a>
+              <button class="detail-btn" type="button" data-detail="01" aria-haspopup="dialog">Détails <span aria-hidden="true">↗</span></button>
             </div>
           </div>
         </article>
@@ -100,6 +130,7 @@
             <div class="links">
               <a href="https://xian005.github.io/Traders-Draft/">Démo <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/XIAN005/Traders-Draft">Code <span aria-hidden="true">↗</span></a>
+              <button class="detail-btn" type="button" data-detail="02" aria-haspopup="dialog">Détails <span aria-hidden="true">↗</span></button>
             </div>
           </div>
         </article>
@@ -121,6 +152,7 @@
             <div class="links">
               <a href="https://github.com/XIAN005/orgalazy">Code <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/XIAN005/orgalazy/releases">Release <span aria-hidden="true">↗</span></a>
+              <button class="detail-btn" type="button" data-detail="03" aria-haspopup="dialog">Détails <span aria-hidden="true">↗</span></button>
             </div>
           </div>
         </article>
@@ -141,6 +173,7 @@
             </ul>
             <div class="links">
               <a href="https://github.com/XIAN005/STOKBALANS">Code <span aria-hidden="true">↗</span></a>
+              <button class="detail-btn" type="button" data-detail="04" aria-haspopup="dialog">Détails <span aria-hidden="true">↗</span></button>
             </div>
           </div>
         </article>
@@ -167,6 +200,7 @@
             <div class="links">
               <a href="https://macroedge-relay.vercel.app">Démo <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/XIAN005/MACROEDGE">Code <span aria-hidden="true">↗</span></a>
+              <button class="detail-btn" type="button" data-detail="05" aria-haspopup="dialog">Détails <span aria-hidden="true">↗</span></button>
             </div>
           </div>
         </article>
@@ -192,6 +226,7 @@
             <div class="links">
               <a href="https://xian005.github.io/KROMATIME/">Démo <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/XIAN005/KROMATIME">Code <span aria-hidden="true">↗</span></a>
+              <button class="detail-btn" type="button" data-detail="06" aria-haspopup="dialog">Détails <span aria-hidden="true">↗</span></button>
             </div>
           </div>
         </article>
@@ -213,6 +248,7 @@
             <div class="links">
               <a href="https://xian005.github.io/MODULAR-GRID/">Démo <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/XIAN005/MODULAR-GRID">Code <span aria-hidden="true">↗</span></a>
+              <button class="detail-btn" type="button" data-detail="07" aria-haspopup="dialog">Détails <span aria-hidden="true">↗</span></button>
             </div>
           </div>
         </article>
@@ -234,6 +270,7 @@
             <div class="links">
               <a href="https://xian005.github.io/brief-creatif-xian/">Démo <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/XIAN005/brief-creatif-xian">Code <span aria-hidden="true">↗</span></a>
+              <button class="detail-btn" type="button" data-detail="08" aria-haspopup="dialog">Détails <span aria-hidden="true">↗</span></button>
             </div>
           </div>
         </article>
@@ -263,6 +300,7 @@ focus     45 min
             </ul>
             <div class="links">
               <a href="https://github.com/XIAN005/Mood-Sofa---CLI-">Code <span aria-hidden="true">↗</span></a>
+              <button class="detail-btn" type="button" data-detail="09" aria-haspopup="dialog">Détails <span aria-hidden="true">↗</span></button>
             </div>
           </div>
         </article>
@@ -272,6 +310,145 @@ focus     45 min
         <span class="lab-label">En parallèle</span>
         <a href="https://xian005.github.io/21-days-21-commits/">21 jours, 21 commits — guide Git interactif <span aria-hidden="true">↗</span></a>
         <span class="lab-item">GhostyOS — distribution Debian live <em>projet privé</em></span>
+      </div>
+
+      <!-- Fiches projet : le contenu vit ici, la modale ne sert qu’à l’afficher. -->
+      <div class="detail-sources" hidden>
+      <div class="detail-source" id="detail-01" hidden>
+        <p class="detail-lede">Un carnet de dépenses pensé pour un usage réel sans réseau : l'application reste utilisable en avion, en panne de courant ou sans compte.</p>
+        <dl class="detail-facts">
+          <div><dt>Rôle</dt><dd>Conception, développement, direction visuelle</dd></div>
+          <div><dt>Format</dt><dd>PWA installable</dd></div>
+          <div><dt>Contrainte</dt><dd>Aucun serveur obligatoire</dd></div>
+        </dl>
+        <h4>Approche</h4>
+        <ul class="detail-points">
+          <li>Stockage local first : les données restent sur l'appareil avant tout.</li>
+          <li>Synchronisation optionnelle via un gist GitHub chiffré, seulement si l'utilisateur la choisit.</li>
+          <li>Interface lisible sur petit écran, avec peu de texte et des gestes simples.</li>
+        </ul>
+        <p class="detail-outro">Le parti pris : confidentialité et continuité de service avant la synchronisation.</p>
+      </div>
+      <div class="detail-source" id="detail-02" hidden>
+        <p class="detail-lede">Un outil de décision avant de passer un ordre : on calcule la taille de position et on vérifie le plan avant d'agir.</p>
+        <dl class="detail-facts">
+          <div><dt>Rôle</dt><dd>Produit et développement</dd></div>
+          <div><dt>Format</dt><dd>Application web statique</dd></div>
+          <div><dt>Contrainte</dt><dd>Utilisable hors ligne</dd></div>
+        </dl>
+        <h4>Approche</h4>
+        <ul class="detail-points">
+          <li>Sizing forex, crypto, or et indices à partir du capital et du risque accepté.</li>
+          <li>Ratio R:R et limites de perte rendus explicites.</li>
+          <li>Journal structuré pour relire ses décisions plutôt que ses émotions.</li>
+        </ul>
+        <p class="detail-outro">Une interface volontairement sobre : peu de couleurs, des chiffres lisibles, aucune distraction.</p>
+      </div>
+      <div class="detail-source" id="detail-03" hidden>
+        <p class="detail-lede">Un classificateur de dossier qui ne casse rien : il propose, montre, puis applique.</p>
+        <dl class="detail-facts">
+          <div><dt>Rôle</dt><dd>Développement, CLI, CI</dd></div>
+          <div><dt>Format</dt><dd>TUI en terminal</dd></div>
+          <div><dt>Contrainte</dt><dd>Zéro dépendance, stdlib seule</dd></div>
+        </dl>
+        <h4>Approche</h4>
+        <ul class="detail-points">
+          <li>Dry-run par défaut : aucun fichier n'est déplacé sans confirmation.</li>
+          <li>Classement par type ou par date, avec journal des actions.</li>
+          <li>Annulation intégrée pour revenir en arrière.</li>
+        </ul>
+        <p class="detail-outro">La TUI reste lisible dans un terminal étroit, sans couleur obligatoire.</p>
+      </div>
+      <div class="detail-source" id="detail-04" hidden>
+        <p class="detail-lede">Une balance de coopérative : mesurer des stocks avec du matériel abordable et garder une trace exploitable.</p>
+        <dl class="detail-facts">
+          <div><dt>Rôle</dt><dd>Firmware et tableau de bord</dd></div>
+          <div><dt>Format</dt><dd>ESP32 + C++</dd></div>
+          <div><dt>Contrainte</dt><dd>Matériel modeste, connexion optionnelle</dd></div>
+        </dl>
+        <h4>Approche</h4>
+        <ul class="detail-points">
+          <li>Quatre cellules de charge lues via HX711, avec lissage des mesures.</li>
+          <li>Affichage local sur LCD pour fonctionner sans réseau.</li>
+          <li>Publication MQTT et export CSV quand la connexion existe.</li>
+        </ul>
+        <p class="detail-outro">Le tableau de bord ajoute seuils et journal sans rendre le firmware dépendant du cloud.</p>
+      </div>
+      <div class="detail-source" id="detail-05" hidden>
+        <p class="detail-lede">Un tableau de bord qui rend lisible un signal macro : plusieurs sources, une règle de score, une explication.</p>
+        <dl class="detail-facts">
+          <div><dt>Rôle</dt><dd>Front statique, scoring, relais</dd></div>
+          <div><dt>Format</dt><dd>Web + serverless</dd></div>
+          <div><dt>Contrainte</dt><dd>Aucune clé exposée côté navigateur</dd></div>
+        </dl>
+        <h4>Approche</h4>
+        <ul class="detail-points">
+          <li>Score déterministe : policy, momentum, news — même entrée, même résultat.</li>
+          <li>Sources multiples agrégées côté relais.</li>
+          <li>Analyse en langage naturel générée via Gemini derrière un endpoint serverless.</li>
+        </ul>
+        <p class="detail-outro">Le front reste statique : toute la logique sensible vit dans le relais.</p>
+      </div>
+      <div class="detail-source" id="detail-06" hidden>
+        <p class="detail-lede">Un entraînement chronométré à la théorie des couleurs, avec une vraie boucle de progression.</p>
+        <dl class="detail-facts">
+          <div><dt>Rôle</dt><dd>Game design, développement, visuel</dd></div>
+          <div><dt>Format</dt><dd>Jeu web Canvas</dd></div>
+          <div><dt>Contrainte</dt><dd>Fonctionne sans compte</dd></div>
+        </dl>
+        <h4>Approche</h4>
+        <ul class="detail-points">
+          <li>Sept modes d’entraînement, trois langues et six chapitres de théorie.</li>
+          <li>Succès et classement local pour suivre sa progression.</li>
+          <li>Tickets PNG vérifiables à la fin d’une partie.</li>
+        </ul>
+        <p class="detail-outro">La difficulté vient du temps et de la précision, pas de la complexité de l'interface.</p>
+      </div>
+      <div class="detail-source" id="detail-07" hidden>
+        <p class="detail-lede">Un générateur de grilles qui produit un fichier directement ouvrable et modifiable dans un éditeur vectoriel.</p>
+        <dl class="detail-facts">
+          <div><dt>Rôle</dt><dd>Design et développement</dd></div>
+          <div><dt>Format</dt><dd>HTML/CSS/JS, export SVG</dd></div>
+          <div><dt>Contrainte</dt><dd>Sans dépendance</dd></div>
+        </dl>
+        <h4>Approche</h4>
+        <ul class="detail-points">
+          <li>Réglage des colonnes, gouttières et marges en direct.</li>
+          <li>Export SVG en calques nommés.</li>
+          <li>Fichier prêt à l’emploi dans Inkscape.</li>
+        </ul>
+        <p class="detail-outro">L’outil reste un fichier unique, compréhensible et modifiable.</p>
+      </div>
+      <div class="detail-source" id="detail-08" hidden>
+        <p class="detail-lede">Un générateur de briefs sous forme de bon de commande, pour démarrer un projet sans page blanche.</p>
+        <dl class="detail-facts">
+          <div><dt>Rôle</dt><dd>Design et développement</dd></div>
+          <div><dt>Format</dt><dd>Générateur web</dd></div>
+          <div><dt>Contrainte</dt><dd>Aucune donnée personnelle requise</dd></div>
+        </dl>
+        <h4>Approche</h4>
+        <ul class="detail-points">
+          <li>Client fictif, direction artistique et contraintes tirés au sort.</li>
+          <li>Palette et typographie proposées avec le brief.</li>
+          <li>Sortie lisible, prête à être copiée dans un document de travail.</li>
+        </ul>
+        <p class="detail-outro">Un exercice de contrainte : produire un cadre utile avec le minimum de champs.</p>
+      </div>
+      <div class="detail-source" id="detail-09" hidden>
+        <p class="detail-lede">Un carnet de bord en terminal pour suivre énergie, humeur et focus sans quitter le clavier.</p>
+        <dl class="detail-facts">
+          <div><dt>Rôle</dt><dd>Développement, architecture modulaire</dd></div>
+          <div><dt>Format</dt><dd>CLI Python</dd></div>
+          <div><dt>Contrainte</dt><dd>Données CSV locales</dd></div>
+        </dl>
+        <h4>Approche</h4>
+        <ul class="detail-points">
+          <li>Saisie rapide de l’énergie, des émotions et de notes.</li>
+          <li>Pomodoro et conseils construits à partir de l’historique.</li>
+          <li>Modules séparés, faciles à étendre.</li>
+        </ul>
+        <p class="detail-outro">Projet né dans le cadre de CS50x, gardé volontairement simple et local.</p>
+      </div>
       </div>
     </section>
 
@@ -315,6 +492,17 @@ focus     45 min
     <span>© <span id="year">2026</span> Xian (NCT)</span>
     <span>Conçu sans dépendance · Hébergé sur GitHub Pages</span>
   </footer>
+
+  <dialog id="project-sheet" class="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-head">
+      <div>
+        <p class="sheet-kind" id="sheet-kind"></p>
+        <h2 id="sheet-title"></h2>
+      </div>
+      <button class="sheet-close" id="sheet-close" type="button" aria-label="Fermer la fiche">✕</button>
+    </div>
+    <div class="sheet-body" id="sheet-body"></div>
+  </dialog>
 
   <script src="script.js"></script>
 </body>
