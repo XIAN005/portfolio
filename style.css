@@ -1059,3 +1059,34 @@ footer {
 @media print {
   .sheet { display: none !important; }
 }
+
+/* ---------- Grille éditoriale : projets mis en avant ---------- */
+
+@media (min-width: 681px) {
+  .card--wide {
+    grid-column: span 2;
+    flex-direction: row;
+  }
+  .card--wide .media {
+    flex: 0 0 46%;
+    width: 46%;
+    aspect-ratio: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+  .card--wide .card-body { flex: 1; }
+  .card--reverse { flex-direction: row-reverse; }
+  .card--reverse .media {
+    border-right: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 680px) {
+  .card--wide { grid-column: span 1; }
+  .card--wide .media { aspect-ratio: 16 / 9; }
+}
+
+@media print {
+  .card--wide { grid-column: span 3; }
+}

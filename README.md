@@ -12,6 +12,7 @@ Site portfolio statique, sans dépendance, publié sur GitHub Pages.
 
 - Page unique : hero, neuf projets filtrables, à propos, contact.
 - Design éditorial : typographie serif, palette papier/encre, accents vert profond.
+- Grille rythmée : Gourdes², MacroEdge et Modular Grid occupent deux colonnes avec le visuel à côté du texte ; les autres projets restent en cartes compactes. Ordre repensé pour mettre les projets les plus représentatifs en premier.
 - Captures réelles des démos, complétées par des visuels CSS pour les projets sans capture exploitable.
 - Filtres **Tous / Web / CLI / Embarqué / Design**.
 - **Fiches projet** : un bouton « Détails » ouvre une modale avec contexte, rôle et approche.
