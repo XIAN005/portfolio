@@ -14,10 +14,11 @@ Site portfolio statique, sans dépendance, publié sur GitHub Pages.
 - Design éditorial : typographie serif, palette papier/encre, accents vert profond.
 - Grille rythmée : Gourdes², MacroEdge et Modular Grid occupent deux colonnes avec le visuel à côté du texte ; les autres projets restent en cartes compactes. Ordre repensé pour mettre les projets les plus représentatifs en premier.
 - Captures réelles des démos, complétées par des visuels CSS pour les projets sans capture exploitable.
-- Filtres **Tous / Web / CLI / Embarqué / Design**.
+- Filtres **Tous / Web / CLI / Embarqué / Design** avec compteur de projets visibles.
 - **Fiches projet** : un bouton « Détails » ouvre une modale avec contexte, rôle et approche.
 - **Mode sombre** : bascule clair/sombre mémorisée dans le navigateur.
 - **Navigation mobile** : menu dépliant sous 860 px, lien actif et barre de progression.
+- **Activité GitHub** : total de contributions, série en cours et mini-grille dans « À propos », générés chaque jour par une GitHub Action (`activity.json`).
 - **SEO** : Open Graph, données `Person` en JSON-LD, `robots.txt` et `sitemap.xml`.
 - Animations discrètes au défilement, désactivées avec `prefers-reduced-motion`.
 - Responsive : 3 colonnes → 2 → 1.
@@ -33,6 +34,9 @@ portfolio/
 ├── favicon.svg         # monogramme X/NCT
 ├── robots.txt
 ├── sitemap.xml
+├── activity.json       # données GitHub générées (total, série, 91 jours)
+├── .github/
+│   └── workflows/contributions.yml
 ├── assets/
 │   ├── brief-creatif.webp
 │   ├── gourdes2-icon.png
@@ -98,6 +102,7 @@ GitHub Pages publie automatiquement la branche `main` de ce dépôt.
 | Captures | remplacer les fichiers dans `assets/` |
 | Thèmes | variables `--paper`, `--ink`, `--accent` et bloc `[data-theme="dark"]` |
 | Image de partage | `og:image` / `twitter:image` dans `index.html` |
+| Activité GitHub | `.github/workflows/contributions.yml` et `activity.json` |
 | Contact | section `#contact` |
 | Année du footer | mise à jour automatiquement par `script.js` |
 

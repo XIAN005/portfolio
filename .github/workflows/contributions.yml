@@ -1,0 +1,62 @@
+name: Contributions GitHub
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  activity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Récupère les contributions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api graphql \
+            -f query='query($login: String!) { user(login: $login) { contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } } } } }' \
+            -f login=XIAN005 > calendar.json
+          python3 - <<'PY'
+          import json
+          import datetime
+
+          data = json.load(open('calendar.json'))
+          cal = data['data']['user']['contributionsCollection']['contributionCalendar']
+          days = [d for week in cal['weeks'] for d in week['contributionDays']]
+
+          streak = 0
+          for day in reversed(days):
+              if day['contributionCount'] == 0 and day['date'] == days[-1]['date']:
+                  continue
+              if day['contributionCount'] == 0:
+                  break
+              streak += 1
+
+          out = {
+              'login': 'XIAN005',
+              'total': cal['totalContributions'],
+              'streak': streak,
+              'year': datetime.date.today().year,
+              'updated': datetime.date.today().isoformat(),
+              'days': [d['contributionCount'] for d in days[-91:]],
+          }
+          with open('activity.json', 'w') as f:
+              json.dump(out, f, indent=2)
+              f.write('\n')
+          PY
+          rm calendar.json
+
+      - name: Publie activity.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add activity.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Met à jour les contributions GitHub"
+            git push
+          fi

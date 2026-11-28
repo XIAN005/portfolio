@@ -7,12 +7,19 @@
   const cards = Array.from(document.querySelectorAll('.card'));
   const filters = Array.from(document.querySelectorAll('.filter'));
 
+  const counter = document.getElementById('filter-count');
+
   const applyFilter = (tag) => {
     cards.forEach((card) => {
       const tags = (card.dataset.tags || '').split(/\s+/);
       const visible = tag === 'all' || tags.includes(tag);
       card.classList.toggle('is-hidden', !visible);
     });
+
+    if (counter) {
+      const count = cards.filter((card) => !card.classList.contains('is-hidden')).length;
+      counter.textContent = `${String(count).padStart(2, '0')} ${count === 1 ? 'projet' : 'projets'}`;
+    }
   };
 
   filters.forEach((button) => {
@@ -176,6 +183,46 @@
 
     targets.forEach((el) => observer.observe(el));
   }
+
+  /* ---------- Activité GitHub (fichier généré chaque jour) ---------- */
+
+  const renderActivity = async () => {
+    const total = document.getElementById('contrib-total');
+    if (!total) return;
+
+    let data = null;
+    try {
+      const response = await fetch('activity.json', { cache: 'no-store' });
+      if (response.ok) data = await response.json();
+    } catch (e) {}
+
+    if (!data) {
+      const fallback = document.getElementById('activity-fallback');
+      if (fallback) {
+        try { data = JSON.parse(fallback.textContent); } catch (e) {}
+      }
+    }
+    if (!data) return;
+
+    total.textContent = String(data.total);
+
+    const streak = document.getElementById('contrib-streak');
+    if (streak) streak.textContent = String(data.streak);
+
+    const updated = document.getElementById('contrib-updated');
+    if (updated) updated.textContent = data.updated;
+
+    const grid = document.getElementById('contrib-grid');
+    if (grid && Array.isArray(data.days)) {
+      const cells = data.days.slice(-91).map((count) => {
+        const cell = document.createElement('i');
+        if (count > 0) cell.className = `l${Math.min(4, Math.ceil(count / 2))}`;
+        return cell;
+      });
+      grid.replaceChildren(...cells);
+    }
+  };
+  renderActivity();
 
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());

@@ -81,12 +81,15 @@
     <section id="projets" class="projects" aria-labelledby="projects-title">
       <div class="section-head">
         <h2 id="projects-title"><span class="num">01</span> Projets sélectionnés</h2>
-        <div class="filters" role="group" aria-label="Filtrer les projets">
-          <button class="filter is-active" data-filter="all" aria-pressed="true">Tous</button>
-          <button class="filter" data-filter="web" aria-pressed="false">Web</button>
-          <button class="filter" data-filter="cli" aria-pressed="false">CLI</button>
-          <button class="filter" data-filter="hardware" aria-pressed="false">Embarqué</button>
-          <button class="filter" data-filter="design" aria-pressed="false">Design</button>
+        <div class="section-tools">
+          <span class="filter-count" id="filter-count" aria-live="polite">09 projets</span>
+          <div class="filters" role="group" aria-label="Filtrer les projets">
+            <button class="filter is-active" data-filter="all" aria-pressed="true">Tous</button>
+            <button class="filter" data-filter="web" aria-pressed="false">Web</button>
+            <button class="filter" data-filter="cli" aria-pressed="false">CLI</button>
+            <button class="filter" data-filter="hardware" aria-pressed="false">Embarqué</button>
+            <button class="filter" data-filter="design" aria-pressed="false">Design</button>
+          </div>
         </div>
       </div>
 
@@ -469,6 +472,14 @@ focus     45 min
             <div><dt>Stack</dt><dd>JavaScript, Python, C++, Bash</dd></div>
             <div><dt>Méthode</dt><dd>Offline-first, zéro dépendance</dd></div>
             <div><dt>En cours</dt><dd>Live coding musical, prototypage</dd></div>
+            <div class="fact-activity">
+              <dt>GitHub</dt>
+              <dd>
+                <span class="activity-line"><span id="contrib-total">219</span> contributions sur 12 mois · série de <span id="contrib-streak">2</span> jours</span>
+                <span class="contrib-note">mis à jour le <span id="contrib-updated">2026-11-28</span></span>
+                <div class="contrib-grid" id="contrib-grid" aria-hidden="true"></div>
+              </dd>
+            </div>
           </dl>
         </div>
       </div>
@@ -504,6 +515,108 @@ focus     45 min
     <div class="sheet-body" id="sheet-body"></div>
   </dialog>
 
+  <script type="application/json" id="activity-fallback">
+{
+  "login": "XIAN005",
+  "total": 219,
+  "streak": 2,
+  "year": 2026,
+  "updated": "2026-11-28",
+  "days": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    18,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    13,
+    2,
+    0,
+    0,
+    11,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0,
+    8,
+    6
+  ]
+}
+  </script>
   <script src="script.js"></script>
 </body>
 </html>
