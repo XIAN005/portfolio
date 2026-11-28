@@ -292,10 +292,10 @@ section {
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
+  gap: clamp(0.85rem, 1.5vw, 1.35rem);
   max-width: var(--max);
   margin: 0 auto;
-  background: var(--line);
+  padding: clamp(1rem, 2vw, 1.5rem) var(--pad);
   border-block: 1px solid var(--line);
 }
 
@@ -303,10 +303,14 @@ section {
   display: flex;
   flex-direction: column;
   background: var(--paper);
-  transition: background 220ms ease;
+  border: 1px solid var(--line);
+  transition: background 220ms ease, border-color 220ms ease;
 }
 
-.card:hover { background: var(--paper-soft); }
+.card:hover {
+  background: var(--paper-soft);
+  border-color: var(--muted);
+}
 
 .card.is-hidden { display: none; }
 
