@@ -328,7 +328,7 @@ section {
   border-color: var(--muted);
 }
 
-.card.is-hidden { display: none; }
+.card.is-hidden { display: none !important; }
 
 /* ---------- Media ---------- */
 
@@ -856,7 +856,7 @@ footer {
 
 /* ---------- Responsive ---------- */
 
-@media (max-width: 1100px) {
+@media (max-width: 980px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -1082,30 +1082,107 @@ footer {
 
 /* ---------- Grille éditoriale : projets mis en avant ---------- */
 
-@media (min-width: 681px) {
-  .card--wide {
+/* Trois projets phares ouvrent chaque mouvement en bannière pleine largeur,
+   comme des études de cas. Les six autres forment des rangées compactes. */
+
+.card--wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  min-height: 340px;
+}
+
+.card--wide .media {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-bottom: 0;
+  border-right: 1px solid var(--line);
+}
+
+.card--wide .media img { object-position: top center; }
+
+.card--wide .card-body {
+  justify-content: center;
+  gap: 0.9rem;
+  padding: clamp(1.6rem, 2.6vw, 2.5rem);
+}
+
+.card--wide h3 { font-size: clamp(2rem, 3.4vw, 3rem); }
+
+.card--wide .desc {
+  max-width: 54ch;
+  font-size: 0.95rem;
+}
+
+.card--wide .links {
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.card--reverse { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+.card--reverse .media {
+  order: 2;
+  border-right: 0;
+  border-left: 1px solid var(--line);
+}
+.card--reverse .card-body { order: 1; }
+
+/* Tablette : deux colonnes. La dernière carte avant une bannière occupe
+   toute la rangée pour éviter un trou dans la grille. */
+
+@media (min-width: 681px) and (max-width: 980px) {
+  .grid > .card:not(.card--wide):not(.is-hidden):has(+ .card--wide:not(.is-hidden)) {
     grid-column: span 2;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
   }
-  .card--wide .media {
-    flex: 0 0 46%;
-    width: 46%;
+  .grid > .card:not(.card--wide):not(.is-hidden):has(+ .card--wide:not(.is-hidden)) .media {
+    width: 100%;
+    height: 100%;
     aspect-ratio: auto;
     border-bottom: 0;
     border-right: 1px solid var(--line);
   }
-  .card--wide .card-body { flex: 1; }
-  .card--reverse { flex-direction: row-reverse; }
-  .card--reverse .media {
+  .grid > .card:not(.card--wide):not(.is-hidden):has(+ .card--wide:not(.is-hidden)) .card-body {
+    justify-content: center;
+    padding: 1.5rem 1.8rem;
+  }
+}
+
+/* Bannière empilée : le visuel passe au-dessus du texte. */
+
+@media (max-width: 860px) {
+  .card--wide {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .card--wide .media {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
     border-right: 0;
-    border-left: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    order: 0;
+  }
+  .card--reverse .media {
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .card--wide .links {
+    margin-top: 0.35rem;
+    padding-top: 0.55rem;
+    border-top: 0;
   }
 }
 
 @media (max-width: 680px) {
-  .card--wide { grid-column: span 1; }
   .card--wide .media { aspect-ratio: 16 / 9; }
 }
+
+.card h3 { transition: color 180ms ease; }
+.card:hover h3 { color: var(--accent); }
 
 @media print {
   .card--wide { grid-column: span 3; }
