@@ -45,7 +45,7 @@
     "url": "https://xian005.github.io/portfolio/",
     "email": "mailto:xianmultiverse@gmail.com",
     "jobTitle": "Creative Technologist",
-    "description": "Design, développement web sans dépendance et systèmes embarqués. Assisté par IA, bases en C, Python, HTML et CSS.",
+    "description": "Design, développement web sans dépendance et systèmes embarqués. La plupart des projets sont réalisés avec l'aide de l'IA ; bases en C, Python, HTML et CSS.",
     "sameAs": ["https://github.com/XIAN005"],
     "knowsAbout": ["C", "Python", "HTML", "CSS", "Offline-first", "Systèmes embarqués", "Design"]
   }
@@ -80,7 +80,7 @@
           Je conçois des outils sobres qui fonctionnent <strong>hors ligne</strong>,
           sur du matériel modeste&nbsp;: finance, systèmes embarqués, interfaces minimalistes.
         </p>
-        <ul class="hero-meta" aria-label="Spécialités">
+        <ul class="hero-meta" aria-label="Domaines">
           <li>Design &amp; direction visuelle</li>
           <li>Développement web sans dépendance</li>
           <li>Électronique &amp; prototypage</li>
@@ -93,7 +93,7 @@
       <div class="section-head">
         <h2 id="projects-title"><span class="num">01</span> Projets sélectionnés</h2>
         <div class="section-tools">
-          <span class="filter-count" id="filter-count" aria-live="polite">10 projets</span>
+          <span class="filter-count" id="filter-count" aria-live="polite">11 projets</span>
           <div class="filters" role="group" aria-label="Filtrer les projets">
             <button class="filter is-active" data-filter="all" aria-pressed="true">Tous</button>
             <button class="filter" data-filter="web" aria-pressed="false">Web</button>
@@ -218,6 +218,27 @@
           </div>
         </article>
 
+        <article class="card" data-tags="hardware design">
+          <a class="media" href="assets/kinectstudio-v2.1.zip" download tabindex="-1" aria-hidden="true">
+            <img src="assets/kinectstudio.webp" alt="" width="720" height="450" decoding="async">
+          </a>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="index">06</span>
+              <span class="kind">Application · Vision</span>
+            </div>
+            <h3>KinectStudio</h3>
+            <p class="desc">Studio Linux : couleur, profondeur, infrarouge, nuage 3D et caméra virtuelle.</p>
+            <ul class="stack">
+              <li>C++17</li><li>OpenGL</li><li>ImGui</li>
+            </ul>
+            <div class="links">
+              <a href="assets/kinectstudio-v2.1.zip" download title="KinectStudio v2.1 (.zip)">Télécharger <span aria-hidden="true">↓</span></a>
+              <button class="detail-btn" type="button" data-detail="11" aria-haspopup="dialog">Détails <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+        </article>
+
         <article class="card" data-tags="web">
           <div class="media media--plate plate-macro" aria-hidden="true">
             <div class="macro-top"><span>MACROEDGE / DESK</span><span class="live">LIVE</span></div>
@@ -229,7 +250,7 @@
           </div>
           <div class="card-body">
             <div class="card-top">
-              <span class="index">06</span>
+              <span class="index">07</span>
               <span class="kind">Web · Macro</span>
             </div>
             <h3>MacroEdge</h3>
@@ -251,7 +272,7 @@
           </a>
           <div class="card-body">
             <div class="card-top">
-              <span class="index">07</span>
+              <span class="index">08</span>
               <span class="kind">CLI · Python</span>
             </div>
             <h3>Orgalazy</h3>
@@ -273,7 +294,7 @@
           </a>
           <div class="card-body">
             <div class="card-top">
-              <span class="index">08</span>
+              <span class="index">09</span>
               <span class="kind">Design · Générateur</span>
             </div>
             <h3>Brief créatif</h3>
@@ -304,7 +325,7 @@ focus     45 min
           </div>
           <div class="card-body">
             <div class="card-top">
-              <span class="index">09</span>
+              <span class="index">10</span>
               <span class="kind">CLI · Bien-être</span>
             </div>
             <h3>Mood Sofa</h3>
@@ -325,7 +346,7 @@ focus     45 min
           </a>
           <div class="card-body">
             <div class="card-top">
-              <span class="index">10</span>
+              <span class="index">11</span>
               <span class="kind">Design · SVG</span>
             </div>
             <h3>Modular Grid</h3>
@@ -500,6 +521,21 @@ focus     45 min
         </ul>
         <p class="detail-outro">Prototype de hackathon : le créole reste à relire par un locuteur natif et les données agronomiques à valider par un agronome.</p>
       </div>
+      <div class="detail-source" id="detail-11" hidden>
+        <p class="detail-lede">Un studio de capture pour Kinect sur Linux : voir, mesurer et enregistrer ce que la caméra perçoit, sans service externe.</p>
+        <dl class="detail-facts">
+          <div><dt>Rôle</dt><dd>Conception et développement avec l'aide de l'IA</dd></div>
+          <div><dt>Format</dt><dd>Application native Linux</dd></div>
+          <div><dt>Contrainte</dt><dd>Fonctionne hors ligne, sur matériel modeste</dd></div>
+        </dl>
+        <h4>Approche</h4>
+        <ul class="detail-points">
+          <li>Vues couleur, profondeur, infrarouge et nuage 3D ; mesure par deux points, photos, export .ply et enregistrement .ksr.</li>
+          <li>Caméra virtuelle (fond coupé, flou, image ou ASCII), zones de main pour changer de bureau i3 et API JSON en UDP local.</li>
+          <li>Onglet Labo : graphe de distance, volume d'un objet, dessin dans l'air et thérémine ; mode démo sans Kinect.</li>
+        </ul>
+        <p class="detail-outro">Application autonome pour antiX / Debian : libfreenect2, SDL2, OpenGL et Dear ImGui, installée par un script unique. Version 2.1.</p>
+      </div>
       </div>
     </section>
 
@@ -514,7 +550,7 @@ focus     45 min
         </p>
         <div class="about-copy">
           <p>Je conçois des interfaces et des outils qui tiennent sur un vieux PC, dans un navigateur sans connexion, ou sur un microcontrôleur à quelques kilo-octets de RAM. Cette contrainte n'est pas un compromis&nbsp;: c'est la méthode.</p>
-          <p>Je m'appuie sur l'IA comme assistant pour avancer plus vite, en gardant les bases en main&nbsp;: C, Python, HTML et CSS. Mon environnement&nbsp;: antiX + i3wm, un workspace sans icônes ni notifications, des logiciels minimalistes, et une préférence pour les standards ouverts. Je documente mes projets et j'écris des README utiles.</p>
+          <p>La plupart de mes projets sont réalisés avec l'aide de l'IA, et je maîtrise les bases&nbsp;: C, Python, HTML et CSS. Mon environnement&nbsp;: antiX + i3wm, un workspace sans icônes ni notifications, des logiciels minimalistes, et une préférence pour les standards ouverts. Je documente mes projets et j'écris des README utiles.</p>
           <dl class="facts">
             <div><dt>Terrain</dt><dd>Design &amp; systèmes embarqués</dd></div>
             <div><dt>Bases</dt><dd>C, Python, HTML, CSS</dd></div>

@@ -12,7 +12,7 @@ Anglais par défaut (`index.html`), version française sur `fr.html`.
 ## Aperçu
 
 - Deux pages statiques complètes : `index.html` en anglais (défaut) et `fr.html`
-  en français. Chaque page contient le hero, dix projets filtrables, à propos et
+  en français. Chaque page contient le hero, onze projets filtrables, à propos et
   contact, avec un bouton `FR / EN` dans l'en-tête, des liens croisés `hreflang`
   et des métadonnées localisées (description, Open Graph, JSON-LD, `lang`).
 - **Thème Dot Matrix** : papier et encre monochromes, grille de points en fond,
@@ -21,7 +21,7 @@ Anglais par défaut (`index.html`), version française sur `fr.html`.
 - **Jour / nuit** : palette `dotmatrix` (`#f5f5f3` / `#101010`) et
   `dotmatrix-nuit` (`#000000` / `#ffffff`), identique au thème du bureau.
   Suit le thème système par défaut, bascule mémorisée dans le navigateur.
-- Grille uniforme et compacte de dix cartes : jusqu'à cinq colonnes sur grand
+- Grille uniforme et compacte de onze cartes : jusqu'à cinq colonnes sur grand
   écran, puis quatre, trois, deux et une selon la largeur. Chaque carte garde le
   même rythme — visuel, numéro, titre, description courte sur trois lignes,
   métadonnées en ligne séparées par des barres obliques et liens soulignés en
@@ -30,6 +30,10 @@ Anglais par défaut (`index.html`), version française sur `fr.html`.
 - **BèlRekòt** (Ayiti AI Hackathon 2026) ouvre la sélection : assistant vocal en
   créole haïtien pour agriculteurs, météo, 31 cultures, diagnostic photo et
   journal de jardin.
+- **KinectStudio** (v2.1) : studio Linux pour Kinect — vues couleur, profondeur,
+  infrarouge et nuage 3D, mesure, export `.ply`, enregistrement `.ksr`, caméra
+  virtuelle, API JSON locale et onglet Labo. Le zip v2.1 est téléchargeable
+  directement depuis la carte.
 - Captures réelles des démos, passées en niveaux de gris, complétées par des
   visuels CSS monochromes pour les projets sans capture exploitable.
 - Filtres **All / Web / CLI / Embedded / Design** (et leurs équivalents français)
@@ -66,6 +70,8 @@ portfolio/
 │   ├── dotmatrix-bold.woff2     # police point-matrice (Bold)
 │   ├── og-dotmatrix.png         # image de partage 1200×630
 │   ├── belrekot-v2.webp
+│   ├── kinectstudio-v2.1.zip   # KinectStudio v2.1 (sources + install.sh)
+│   ├── kinectstudio.webp
 │   ├── brief-creatif.webp
 │   ├── gourdes2-icon.png
 │   ├── modular-grid.webp
@@ -152,6 +158,8 @@ GitHub Pages publie automatiquement la branche `main` de ce dépôt.
 - Le thème suit `prefers-color-scheme` au premier chargement ; le bouton `Night / Day` (`Nuit / Jour`) mémorise ensuite le choix, commun aux deux langues.
 - Les boutons de filtre, le compteur et le libellé du thème s'adaptent à la langue de la page (`<html lang>`), sans rechargement.
 - Le site ne charge aucune ressource tierce : pas de tracking, pas de CDN, pas de cookie.
+- La plupart des projets ont été réalisés avec l'aide de l'IA ; c'est indiqué dans
+  la section « À propos » et dans la fiche KinectStudio.
 
 ---
 
