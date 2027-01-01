@@ -243,10 +243,11 @@ button:focus-visible {
 .hero h1 .line:first-child::after {
   content: "";
   display: inline-block;
-  width: 0.46em;
-  height: 0.72em;
-  margin-left: 0.14em;
-  vertical-align: -0.04em;
+  width: 0.06em;
+  min-width: 2px;
+  height: 0.82em;
+  margin-left: 0.18em;
+  vertical-align: -0.06em;
   background: var(--ink);
   animation: cursor-blink 1.15s steps(1) infinite;
 }

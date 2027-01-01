@@ -60,7 +60,7 @@ portfolio/
 │   ├── dotmatrix-regular.woff2  # police point-matrice (Regular)
 │   ├── dotmatrix-bold.woff2     # police point-matrice (Bold)
 │   ├── og-dotmatrix.png         # image de partage 1200×630
-│   ├── belrekot.webp
+│   ├── belrekot-v2.webp
 │   ├── brief-creatif.webp
 │   ├── gourdes2-icon.png
 │   ├── modular-grid.webp
