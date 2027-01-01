@@ -10,18 +10,22 @@ Site portfolio statique, sans dépendance, publié sur GitHub Pages.
 
 ## Aperçu
 
-- Page unique : hero, neuf projets filtrables, à propos, contact.
+- Page unique : hero, dix projets filtrables, à propos, contact.
 - **Thème Dot Matrix** : papier et encre monochromes, grille de points en fond,
   typographie point-matrice locale (`DotMatrix`, générée sur la machine et
   embarquée en WOFF2), angles carrés, filets et ombres dures.
 - **Jour / nuit** : palette `dotmatrix` (`#f5f5f3` / `#101010`) et
   `dotmatrix-nuit` (`#000000` / `#ffffff`), identique au thème du bureau.
   Suit le thème système par défaut, bascule mémorisée dans le navigateur.
-- Grille uniforme de neuf cartes : trois colonnes sur desktop, deux sur tablette,
-  une sur mobile. Chaque carte garde le même rythme — visuel, numéro, titre,
-  description courte, métadonnées en ligne séparées par des barres obliques et
-  liens soulignés en pointillés. Les filtres sont des libellés discrets, sans
-  cadres, et le libellé actif s'affiche en bloc inversé.
+- Grille uniforme et compacte de dix cartes : jusqu'à cinq colonnes sur grand
+  écran, puis quatre, trois, deux et une selon la largeur. Chaque carte garde le
+  même rythme — visuel, numéro, titre, description courte sur trois lignes,
+  métadonnées en ligne séparées par des barres obliques et liens soulignés en
+  pointillés. Les filtres sont des libellés discrets, sans cadres, et le libellé
+  actif s'affiche en bloc inversé.
+- **BèlRekòt** (Ayiti AI Hackathon 2026) ouvre la sélection : assistant vocal en
+  créole haïtien pour agriculteurs, météo, 31 cultures, diagnostic photo et
+  journal de jardin.
 - Captures réelles des démos, passées en niveaux de gris, complétées par des
   visuels CSS monochromes pour les projets sans capture exploitable.
 - Filtres **Tous / Web / CLI / Embarqué / Design** avec compteur de projets visibles.
@@ -56,6 +60,7 @@ portfolio/
 │   ├── dotmatrix-regular.woff2  # police point-matrice (Regular)
 │   ├── dotmatrix-bold.woff2     # police point-matrice (Bold)
 │   ├── og-dotmatrix.png         # image de partage 1200×630
+│   ├── belrekot.webp
 │   ├── brief-creatif.webp
 │   ├── gourdes2-icon.png
 │   ├── modular-grid.webp
