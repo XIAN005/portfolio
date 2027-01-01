@@ -2,6 +2,27 @@
    Aucune dépendance. */
 
 (() => {
+  /* ---------- Langue de l'interface ---------- */
+
+  const isFr = (document.documentElement.lang || 'en').toLowerCase().startsWith('fr');
+  const ui = isFr
+    ? {
+        project: 'projet',
+        projects: 'projets',
+        day: 'Jour',
+        night: 'Nuit',
+        lightLabel: 'Activer le thème jour',
+        darkLabel: 'Activer le thème nuit',
+      }
+    : {
+        project: 'project',
+        projects: 'projects',
+        day: 'Day',
+        night: 'Night',
+        lightLabel: 'Switch to light theme',
+        darkLabel: 'Switch to dark theme',
+      };
+
   /* ---------- Filtres de projets ---------- */
 
   const cards = Array.from(document.querySelectorAll('.card'));
@@ -18,7 +39,7 @@
 
     if (counter) {
       const count = cards.filter((card) => !card.classList.contains('is-hidden')).length;
-      counter.textContent = `${String(count).padStart(2, '0')} ${count === 1 ? 'projet' : 'projets'}`;
+      counter.textContent = `${String(count).padStart(2, '0')} ${count === 1 ? ui.project : ui.projects}`;
     }
   };
 
@@ -75,9 +96,9 @@
 
     if (themeButton) {
       themeButton.setAttribute('aria-pressed', String(dark));
-      themeButton.setAttribute('aria-label', dark ? 'Activer le thème jour' : 'Activer le thème nuit');
+      themeButton.setAttribute('aria-label', dark ? ui.lightLabel : ui.darkLabel);
       const label = themeButton.querySelector('.theme-label');
-      if (label) label.textContent = dark ? 'Jour' : 'Nuit';
+      if (label) label.textContent = dark ? ui.day : ui.night;
     }
     if (themeMeta) {
       themeMeta.setAttribute('content', dark ? '#000000' : '#f5f5f3');

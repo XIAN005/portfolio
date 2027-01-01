@@ -1025,7 +1025,8 @@ footer {
 /* ---------- Boutons d'en-tête ---------- */
 
 .nav-toggle,
-.theme-toggle {
+.theme-toggle,
+.lang-toggle {
   display: none;
   appearance: none;
   align-items: center;
@@ -1043,9 +1044,12 @@ footer {
   cursor: pointer;
   transition: background 120ms ease, color 120ms ease;
 }
-.theme-toggle { display: inline-flex; }
+.theme-toggle,
+.lang-toggle { display: inline-flex; }
+.lang-toggle { text-decoration: none; }
 .nav-toggle:hover,
-.theme-toggle:hover { background: var(--ink); color: var(--paper); }
+.theme-toggle:hover,
+.lang-toggle:hover { background: var(--ink); color: var(--paper); }
 .nav-toggle span { font-size: 0.9rem; line-height: 1; }
 
 .theme-icon {
@@ -1269,7 +1273,7 @@ footer {
 /* ---------- Print ---------- */
 
 @media print {
-  .masthead, .filters, .skip, .nav-toggle, .theme-toggle, .sheet { display: none !important; }
+  .masthead, .filters, .skip, .nav-toggle, .theme-toggle, .lang-toggle, .sheet { display: none !important; }
   body {
     background: #fff;
     color: #000;
