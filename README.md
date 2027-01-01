@@ -17,13 +17,16 @@ Site portfolio statique, sans dépendance, publié sur GitHub Pages.
 - **Jour / nuit** : palette `dotmatrix` (`#f5f5f3` / `#101010`) et
   `dotmatrix-nuit` (`#000000` / `#ffffff`), identique au thème du bureau.
   Suit le thème système par défaut, bascule mémorisée dans le navigateur.
-- Grille éditoriale : Gourdes², MacroEdge et Modular Grid ouvrent chaque mouvement
-  en bannière pleine largeur, visuel et texte côte à côte. Les six autres projets
-  forment des rangées de trois cartes compactes ; en tablette, la dernière carte
-  avant une bannière occupe toute la rangée, et tout s'empile sur mobile.
+- Grille uniforme de neuf cartes : trois colonnes sur desktop, deux sur tablette,
+  une sur mobile. Chaque carte garde le même rythme — visuel, numéro, titre,
+  description courte, métadonnées en ligne séparées par des barres obliques et
+  liens soulignés en pointillés. Les filtres sont des libellés discrets, sans
+  cadres, et le libellé actif s'affiche en bloc inversé.
 - Captures réelles des démos, passées en niveaux de gris, complétées par des
   visuels CSS monochromes pour les projets sans capture exploitable.
 - Filtres **Tous / Web / CLI / Embarqué / Design** avec compteur de projets visibles.
+- Cartes compactes et lisibles : descriptions resserrées sur trois lignes,
+  métadonnées sans pastilles, actions en liens pointillés.
 - **Fiches projet** : un bouton « Détails » ouvre une modale avec contexte, rôle
   et approche.
 - **Navigation mobile** : menu dépliant sous 860 px, lien actif et barre de progression.
