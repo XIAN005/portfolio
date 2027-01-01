@@ -11,33 +11,48 @@ Site portfolio statique, sans dépendance, publié sur GitHub Pages.
 ## Aperçu
 
 - Page unique : hero, neuf projets filtrables, à propos, contact.
-- Design éditorial : typographie serif, palette papier/encre, accents vert profond.
-- Grille éditoriale : Gourdes², MacroEdge et Modular Grid ouvrent chaque mouvement en bannière pleine largeur, visuel et texte côte à côte. Les six autres projets forment des rangées de trois cartes compactes ; en tablette, la dernière carte avant une bannière occupe toute la rangée, et tout s'empile sur mobile.
-- Captures réelles des démos, complétées par des visuels CSS pour les projets sans capture exploitable.
+- **Thème Dot Matrix** : papier et encre monochromes, grille de points en fond,
+  typographie point-matrice locale (`DotMatrix`, générée sur la machine et
+  embarquée en WOFF2), angles carrés, filets et ombres dures.
+- **Jour / nuit** : palette `dotmatrix` (`#f5f5f3` / `#101010`) et
+  `dotmatrix-nuit` (`#000000` / `#ffffff`), identique au thème du bureau.
+  Suit le thème système par défaut, bascule mémorisée dans le navigateur.
+- Grille éditoriale : Gourdes², MacroEdge et Modular Grid ouvrent chaque mouvement
+  en bannière pleine largeur, visuel et texte côte à côte. Les six autres projets
+  forment des rangées de trois cartes compactes ; en tablette, la dernière carte
+  avant une bannière occupe toute la rangée, et tout s'empile sur mobile.
+- Captures réelles des démos, passées en niveaux de gris, complétées par des
+  visuels CSS monochromes pour les projets sans capture exploitable.
 - Filtres **Tous / Web / CLI / Embarqué / Design** avec compteur de projets visibles.
-- **Fiches projet** : un bouton « Détails » ouvre une modale avec contexte, rôle et approche.
-- **Mode sombre** : bascule clair/sombre mémorisée dans le navigateur.
+- **Fiches projet** : un bouton « Détails » ouvre une modale avec contexte, rôle
+  et approche.
 - **Navigation mobile** : menu dépliant sous 860 px, lien actif et barre de progression.
-- **Activité GitHub** : total de contributions, série en cours et mini-grille dans « À propos », générés chaque jour par une GitHub Action (`activity.json`).
-- **SEO** : Open Graph, données `Person` en JSON-LD, `robots.txt` et `sitemap.xml`.
-- Animations discrètes au défilement, désactivées avec `prefers-reduced-motion`.
+- **Activité GitHub** : total de contributions, série en cours et mini-grille
+  monochrome dans « À propos », générés chaque jour par une GitHub Action (`activity.json`).
+- **SEO** : Open Graph, données `Person` en JSON-LD, image de partage
+  `assets/og-dotmatrix.png`, `robots.txt` et `sitemap.xml`.
+- Animations discrètes (curseur clignotant, apparition au défilement), désactivées
+  avec `prefers-reduced-motion`.
 - Responsive : 3 colonnes → 2 → 1.
-- Aucune police, bibliothèque ou script externe.
+- Aucune police, bibliothèque ou script externe : tout est servi localement.
 
 ## Structure
 
 ```
 portfolio/
 ├── index.html          # contenu et structure
-├── style.css           # design complet
+├── style.css           # thème Dot Matrix complet
 ├── script.js           # filtres, fiches, thème, navigation, progression
-├── favicon.svg         # monogramme X/NCT
+├── favicon.svg         # monogramme X en points, monochrome
 ├── robots.txt
 ├── sitemap.xml
 ├── activity.json       # données GitHub générées (total, série, 91 jours)
 ├── .github/
 │   └── workflows/contributions.yml
 ├── assets/
+│   ├── dotmatrix-regular.woff2  # police point-matrice (Regular)
+│   ├── dotmatrix-bold.woff2     # police point-matrice (Bold)
+│   ├── og-dotmatrix.png         # image de partage 1200×630
 │   ├── brief-creatif.webp
 │   ├── gourdes2-icon.png
 │   ├── modular-grid.webp
@@ -95,13 +110,13 @@ GitHub Pages publie automatiquement la branche `main` de ce dépôt.
 
 | Élément | Où |
 |---|---|
-| Couleurs, typographies, largeur | `:root` dans `style.css` |
+| Palette, polices, largeur | `:root` et `[data-theme="dark"]` dans `style.css` |
 | Projets, textes, liens | `index.html`, section `#projets` |
 | Filtres | attribut `data-tags` sur chaque `.card` |
 | Fiches détaillées | blocs `.detail-source` dans `.detail-sources` |
 | Captures | remplacer les fichiers dans `assets/` |
-| Thèmes | variables `--paper`, `--ink`, `--accent` et bloc `[data-theme="dark"]` |
-| Image de partage | `og:image` / `twitter:image` dans `index.html` |
+| Polices point-matrice | `assets/dotmatrix-*.woff2` (générées avec `~/.local/share/theme/dotmatrix-font.py`) |
+| Image de partage | `assets/og-dotmatrix.png` et balises `og:image` / `twitter:image` |
 | Activité GitHub | `.github/workflows/contributions.yml` et `activity.json` |
 | Contact | section `#contact` |
 | Année du footer | mise à jour automatiquement par `script.js` |
@@ -118,6 +133,8 @@ GitHub Pages publie automatiquement la branche `main` de ce dépôt.
 
 - Les captures proviennent des démos publiques ; elles sont à rafraîchir quand une interface change.
 - Les visuels de Gourdes², MacroEdge, KROMATIME et Mood Sofa sont générés en CSS, sans image externe.
+- Les images sont affichées en noir et blanc via `filter: grayscale(1)` pour garder l'unité visuelle.
+- Le thème suit `prefers-color-scheme` au premier chargement ; le bouton `Nuit / Jour` mémorise ensuite le choix.
 - Le site ne charge aucune ressource tierce : pas de tracking, pas de CDN, pas de cookie.
 
 ---

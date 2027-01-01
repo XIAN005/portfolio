@@ -75,12 +75,12 @@
 
     if (themeButton) {
       themeButton.setAttribute('aria-pressed', String(dark));
-      themeButton.setAttribute('aria-label', dark ? 'Activer le mode clair' : 'Activer le mode sombre');
+      themeButton.setAttribute('aria-label', dark ? 'Activer le thème jour' : 'Activer le thème nuit');
       const label = themeButton.querySelector('.theme-label');
-      if (label) label.textContent = dark ? 'Clair' : 'Sombre';
+      if (label) label.textContent = dark ? 'Jour' : 'Nuit';
     }
     if (themeMeta) {
-      themeMeta.setAttribute('content', dark ? '#14150f' : '#f2efe6');
+      themeMeta.setAttribute('content', dark ? '#000000' : '#f5f5f3');
     }
   };
 
